@@ -277,8 +277,18 @@ input::placeholder{color:#6B665C;opacity:1}
 [aria-invalid=true]{border:2px solid var(--err)}
 .err{color:var(--err);font-size:16px}
 .two2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
+.consent{display:flex;flex-direction:column;gap:4px}
+.consent .cap{margin:0 0 4px;font:600 18px/1.3 var(--d);letter-spacing:0;text-transform:none;color:inherit}
+.check{display:flex;align-items:center;gap:12px;min-height:44px}
+.check input{flex:none;width:24px;min-height:24px;height:24px;margin:0;padding:0;accent-color:var(--accent)}
+.check label{flex:1;padding:8px 0;font:400 18px/1.3 var(--t);cursor:pointer}
+.consent .note{font-size:16px;opacity:.8;max-width:560px}
+.consent .note.hint{opacity:1;font-weight:600}
 .actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .actions .btn{border:0}
+.actions .btn.btn-line{border:1px solid var(--b40)}
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.actions p.sms-note{font-size:16px}
 .actions p{max-width:520px;font-size:16px;opacity:.8}
 .actions p.form-error{color:var(--err);opacity:1;font-weight:600}
 .size-meter{font-size:15px;color:var(--muted)}
@@ -371,6 +381,19 @@ input::placeholder{color:#6B665C;opacity:1}
 <p class="err" id="e-contact" hidden></p>
 </div>
 </div>
+<div class="consent" role="group" aria-labelledby="consent-h" aria-describedby="consent-note">
+<p class="cap" id="consent-h">How to reach you</p>
+<div class="check">
+<input id="consent_text" name="consent_text" type="checkbox">
+<label for="consent_text">OK to text me about deals</label>
+</div>
+<div class="check">
+<input id="consent_call" name="consent_call" type="checkbox">
+<label for="consent_call">OK to call me about deals</label>
+</div>
+<p class="note" id="consent-note">We text and call only people who tick these. Reply STOP any time.</p>
+<p class="note hint" id="consent-hint" hidden>To use these, put your cell number in the email box above. Your email address comes with the message.</p>
+</div>
 <div class="field">
 <label for="listing_url">Link to the listing or flyer</label>
 <input id="listing_url" name="listing_url" type="text" inputmode="url" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="e-listing_url">
@@ -386,7 +409,11 @@ input::placeholder{color:#6B665C;opacity:1}
 
 <div class="actions">
 <p class="form-error" id="form-error" role="alert" hidden></p>
+<div class="send-row">
 <button type="submit" id="send" class="btn btn-solid">Open in my mail app</button>
+<a id="sms-link" class="btn btn-line" href="sms:+15128661988">Text us this deal</a>
+</div>
+<p class="sms-note" id="sms-note">Texting works once carrier approval lands; email always works.</p>
 <p id="need">Add the address with its ZIP and the asking price to continue.</p>
 <p>This opens your own mail app with the deal filled in. Nothing is sent until you press send there.</p>
 </div>
@@ -444,12 +471,16 @@ input::placeholder{color:#6B665C;opacity:1}
   'use strict';
 
   var TO = 'offers@getacquiro.app';
+  var SMS_TO = '+15128661988';     // the Acquiro business line (packs/outbound.yaml text_in.from_number); tests/test_submit_page.py checks the two agree
   var FIELD_ORDER = ['Address', 'ZIP', 'Ask', 'Lot size', 'Claimed ARV', 'Existing sf', 'Listing URL', 'Agent name', 'Agent email', 'Agent phone', 'Notes'];
   var MAX_ENCODED = 1800;          // URL-encoded body must stay under this
   var WARN_ENCODED = 1400;         // show the size note from here
   var NL = '\r\n';                 // RFC 6068 line break inside mailto bodies
   var MIN_PRICE = 10000, MAX_PRICE = 100000000;
   var CONTROLS = ['address', 'ask', 'contact', 'agent_name', 'listing_url', 'notes'];
+  // The two optional consent boxes. A ticked box writes its line into the body, between "Agent phone:" and "Notes:" (the parser stops at
+  // Notes, so a signature the mail app adds below it can never carry a consent). The strings are read back by extract.py; do not reword them.
+  var CONSENT_LINES = { consent_text: 'Consent: text OK', consent_call: 'Consent: call OK' };
 
   var form = document.getElementById('form');
   var attempted = false;
@@ -523,20 +554,37 @@ input::placeholder{color:#6B665C;opacity:1}
 
     out['Notes'] = val('notes');
 
-    return { values: out, errors: errors };
+    // Unticked by default. Nothing is kept: the boxes only decide whether a line is written into the email.
+    var consent = [];
+    Object.keys(CONSENT_LINES).forEach(function (id) { if ($(id).checked) { consent.push(CONSENT_LINES[id]); } });
+
+    return { values: out, errors: errors, consent: consent, phone: !!phone };
   }
 
-  function buildBody(values) {
-    return FIELD_ORDER.map(function (label) {
+  function buildBody(values, consent) {
+    var lines = FIELD_ORDER.map(function (label) {
       var v = values[label];
       return label + ':' + (v ? ' ' + v : '');
-    }).join(NL);
+    });
+    // Notes is the last label: the ticked consent lines go just before it.
+    Array.prototype.splice.apply(lines, [lines.length - 1, 0].concat(consent || []));
+    return lines.join(NL);
   }
   function buildSubject(values) { return 'Deal: ' + values['Address']; }
-  function buildMailto(values) {
-    return 'mailto:' + TO + '?subject=' + encodeURIComponent(buildSubject(values)) + '&body=' + encodeURIComponent(buildBody(values));
+  function buildMailto(values, consent) {
+    return 'mailto:' + TO + '?subject=' + encodeURIComponent(buildSubject(values)) + '&body=' + encodeURIComponent(buildBody(values, consent));
   }
-  function encodedSize(values) { return encodeURIComponent(buildBody(values)).length; }
+  function encodedSize(values, consent) { return encodeURIComponent(buildBody(values, consent)).length; }
+
+  // "Text us this deal": a plain sms: link that opens the sender's own messaging app with the same two required things filled in, "Deal: <address and
+  // ZIP as typed> Ask: $<price>". Nothing is sent from the page. "?&body=" is the form both iOS and Android read; only the address and the price are encoded.
+  function smsHref(values) {
+    var price = String(values['Ask']).replace(/^\$/, '');
+    return 'sms:' + SMS_TO + '?&body=Deal:%20' + encodeURIComponent(val('address')) + '%20Ask:%20$' + encodeURIComponent(price);
+  }
+  function twoThingsIn(result) { return !result.errors.some(function (e) { return e.id === 'address' || e.id === 'ask'; }); }
+  // Filled in while the two required things are valid; otherwise the plain number (a click then shows what is missing).
+  function syncSms(result) { $('sms-link').setAttribute('href', twoThingsIn(result) ? smsHref(result.values) : 'sms:' + SMS_TO); }
 
   function renderErrors(errors, moveFocus) {
     var byId = {};
@@ -553,7 +601,7 @@ input::placeholder{color:#6B665C;opacity:1}
   }
 
   function updateMeter(result) {
-    var size = encodedSize(result.values), meter = $('size-meter');
+    var size = encodedSize(result.values, result.consent), meter = $('size-meter');
     if (size >= WARN_ENCODED) {
       meter.hidden = false;
       meter.className = 'size-meter' + (size > MAX_ENCODED ? ' over' : '');
@@ -574,6 +622,8 @@ input::placeholder{color:#6B665C;opacity:1}
   function needLine(result) {
     var short = result.errors.some(function (e) { return e.id === 'address' || e.id === 'ask'; });
     $('need').hidden = !short;
+    // A tick without a cell number is allowed, but it says which number to use. Never blocks the send.
+    $('consent-hint').hidden = !(result.consent.length && !result.phone);
   }
 
   form.addEventListener('submit', function (ev) {
@@ -582,9 +632,10 @@ input::placeholder{color:#6B665C;opacity:1}
     var result = evaluate();
     renderErrors(result.errors, true);
     needLine(result);
+    syncSms(result);
     if (result.errors.length) { return; }
 
-    var href = buildMailto(result.values), body = buildBody(result.values);
+    var href = buildMailto(result.values, result.consent), body = buildBody(result.values, result.consent);
     $('composed').value = body;
     $('r-subject').textContent = buildSubject(result.values);
     $('mailto-link').setAttribute('href', href);
@@ -601,6 +652,7 @@ input::placeholder{color:#6B665C;opacity:1}
   function refresh() {
     var result = evaluate();
     needLine(result);
+    syncSms(result);
     if (attempted) { renderErrors(result.errors, false); }
   }
   form.addEventListener('input', refresh);
@@ -623,7 +675,19 @@ input::placeholder{color:#6B665C;opacity:1}
     } else { legacy(); }
   });
 
-  updateMeter(read());
+  // The text link needs only the address with its ZIP and the asking price. Without them a tap shows what is missing instead of opening a blank text.
+  $('sms-link').addEventListener('click', function (ev) {
+    var result = evaluate();
+    if (twoThingsIn(result)) { return; }   // the href is already filled in: the browser hands off to the messaging app
+    ev.preventDefault();
+    attempted = true;
+    renderErrors(result.errors, true);
+    needLine(result);
+  });
+
+  var first = read();
+  updateMeter(first);
+  syncSms(first);
 }());
 </script>
 </body>
