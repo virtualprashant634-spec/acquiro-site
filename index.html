@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acquiro | The acquisitions team you never had to hire</title>
-<meta name="description" content="Messy realtor deal email in. Completed due diligence and real feedback out.">
+<title>Acquiro | Agentic AI in real estate</title>
+<meta name="description" content="Welcome to agentic AI in real estate. An end-to-end outbound engine, running around the clock. It researches, reaches out, underwrites, and records the diligence and the strategy in a loop you can inspect. A person approves what goes out.">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Acquiro">
-<meta property="og:description" content="Messy realtor deal email in. Completed due diligence and real feedback out.">
+<meta property="og:description" content="Welcome to agentic AI in real estate. An end-to-end outbound engine, running around the clock. It researches, reaches out, underwrites, and records the diligence and the strategy in a loop you can inspect. A person approves what goes out.">
 <meta property="og:image" content="https://getacquiro.app/og.jpg">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="420">
@@ -226,6 +226,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .band .small2{max-width:720px;margin-top:28px;font-size:clamp(18px,2vw,24px);line-height:1.5;opacity:.82;text-wrap:balance}
 .eyebrow+.grid{margin-top:20px}
 .agents{--min:440px}
+.agents.n3{--min:300px}
+.bsec{padding:clamp(40px,5vw,64px) 0}
+.blede{max-width:640px;margin-top:12px;font-size:clamp(18px,2vw,22px);line-height:1.45;opacity:.82}
+.blede+.eyebrow{margin-top:28px}
+.card .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.card .hd .pill{flex:none;font-size:13px;font-weight:500}
+.card.soon{border-style:dashed}
+.soonrow{display:flex;flex-direction:column;gap:8px;margin-top:auto}
 .aproof{margin-top:auto;padding-top:16px;border-top:1px solid var(--b14);font-size:15px;font-weight:600;line-height:1.35;color:var(--accent)}
 .herorow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:clamp(28px,4vw,48px)}
 .herocopy{flex:1 1 420px;max-width:660px}
@@ -252,7 +260,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .strip .r p{font:600 24px/1.2 var(--d)}
 .strip .r .btn{margin-top:10px}
 .next li{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.next .pill{font-size:13px;font-weight:500}
+.next .pill{flex:none;font-size:13px;font-weight:500}
 .faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:0 64px;margin-top:clamp(32px,4vw,48px)}
 .faq.one{grid-template-columns:minmax(0,820px)}
 details.q{padding:12px 0 20px;border-top:1px solid var(--b22)}
@@ -288,22 +296,22 @@ details.q p{margin-top:10px;opacity:.82}
 <section class="hero">
 <div class="wrap">
 <h1 class="h1">
-<span class="blk">The acquisitions team</span>
-<span class="blk acc">you never had to hire.</span>
+<span class="blk">Welcome to agentic AI in real estate.</span>
+<span class="blk acc">An end-to-end outbound engine, running around the clock.</span>
 </h1>
 <div class="herorow">
 <div class="herocopy">
-<p class="sub">Messy realtor deal email in. Completed due diligence and real feedback out.</p>
+<p class="sub">It researches, reaches out, underwrites, and records the diligence and the strategy in a loop you can inspect. A person approves what goes out.</p>
 <div class="btns">
-<a class="btn btn-solid" href="submit.html">Send a deal</a>
+<a class="btn btn-solid" href="#sample-underwrite">See a sample underwrite</a>
 <a class="btn btn-line" href="#desk">See the desk</a>
 </div>
 <a class="textlink" href="about.html">Watch the demo, two and a half minutes</a>
 </div>
-<p class="proof"><span class="n">405</span><span>deals screened this week.</span></p>
+<p class="proof"><span class="n" data-deals-n hidden></span><span data-deals-label>Deals read this week.</span></p>
 </div>
 <div class="shots">
-<div class="phone" role="img" aria-label="Phone showing the desk card and the text thread for 609 W Elizabeth St, 78704. The card says Review with 2 flags: the lot supports 3,813 sf, under 5,000, and the downturn case is negative. Ask is $800,000, sent by the agent. Max price for your buy box is $854,022. The thread: the agent texts the address and asking 800k, the desk answers that it is running the numbers, then sends its reply: at the $800,000 ask the numbers work for us.">
+<div class="phone" role="img" aria-label="Phone showing the desk card and an example reply thread for 609 W Elizabeth St, 78704. The card says Review with 2 flags: the lot supports 3,813 sf, under 5,000, and the downturn case is negative. Ask is $800,000, sent by the agent. Max price for your buy box is $854,022. The thread: the agent sends the address and asking 800k, the desk answers that it is running the numbers, then sends its reply: at the $800,000 ask the numbers work for us.">
 <div class="screen"><div class="scr">
 <div class="mcard">
 <div class="mhead"><span class="mname">Acquiro desk</span><span class="verdict">Review</span></div>
@@ -318,9 +326,9 @@ details.q p{margin-top:10px;opacity:.82}
 <div class="acts"><span class="mbtn">Hold</span><span class="mbtn">Note</span><span class="mbtn go">Dossier</span><span class="mbtn no">Decline</span></div>
 </div>
 <div class="thread">
-<div class="thread-h"><span>Text thread</span><span>609 W Elizabeth</span></div>
+<div class="thread-h"><span>Reply thread</span><span>609 W Elizabeth</span></div>
 <div class="msg"><span class="who">Agent</span><p class="bub">609 W Elizabeth St, 78704, asking 800k</p></div>
-<div class="msg me"><span class="who">Desk</span><p class="bub">Got it, 609 W Elizabeth. Running the numbers now, back to you within the hour. Who am I talking to, and best email for the write-up? -Prashant</p></div>
+<div class="msg me"><span class="who">Desk</span><p class="bub">Got it, 609 W Elizabeth. Running the numbers now. Who am I talking to, and best email for the write-up? -Prashant</p></div>
 <div class="msg me"><span class="who">Desk</span><p class="bub w">609 W Elizabeth St: Only 2 closed new builds within half a mile, so I pulled 20 across 78704, median $795/sf. Lot is 7,476 sf, supports about 3,800 sf across 2 units. We need 5,000+. At the $800,000 ask the numbers work for us. I'd like to talk. -Prashant</p></div>
 </div>
 </div></div>
@@ -374,34 +382,71 @@ details.q p{margin-top:10px;opacity:.82}
 
 <section class="band">
 <div class="wrap">
-<h2 class="big">Four agents. One desk.</h2>
-<p class="small2">A hire, not a tool. Each one has a job, and each one is working today.</p>
+<h2 class="big">One desk. Three jobs.</h2>
+<p class="small2">A hire, not a tool. Every card says where it stands today: Live, Held for you or Coming.</p>
 </div>
 </section>
 
-<section class="sec" id="agents">
+<section class="sec bsec" id="inbound" aria-labelledby="inbound-h">
 <div class="wrap">
+<h2 class="h2" id="inbound-h">Inbound desk</h2>
+<p class="blede">A deal comes in. The desk reads it, runs the numbers and answers the agent.</p>
 <p class="eyebrow">Doesn't summarize. Underwrites.</p>
-<div class="grid agents">
+<div class="grid agents n3">
 <article class="card">
-<h3 class="h3">The Scout</h3>
-<p class="dim">Reads any deal that comes in: text, email, PDF flyer, MLS sheet, InvestorLift blast, listing alert. Address and asking price are enough.</p>
-<p class="aproof">405 deals read this week.</p>
+<div class="hd"><h3 class="h3">The Scout</h3><span class="pill on">Live</span></div>
+<p class="dim">Reads any deal that comes in: email, text, PDF flyer, MLS sheet, listing alert. Address and asking price are enough.</p>
+<p class="aproof"><span data-deals-line>Deals read this week.</span></p>
 </article>
 <article class="card">
-<h3 class="h3">The Underwriter</h3>
+<div class="hd"><h3 class="h3">The Underwriter</h3><span class="pill on">Live</span></div>
 <p class="dim">Finds the lot, zoning, floodplain and tree canopy itself, pulls closed new-build comps within half a mile, runs two homes against three, and prices the lot against your buy box.</p>
 <p class="aproof">Every fact tagged agent sent or we found.</p>
 </article>
 <article class="card">
-<h3 class="h3">The Closer</h3>
-<p class="dim">Answers agents the same day. Review comes to you with the weak spots flagged. Decline goes back on its own with the max price, in your voice.</p>
+<div class="hd"><h3 class="h3">The Closer</h3><span class="pill on">Live</span></div>
+<p class="dim">Review comes to you with the weak spots flagged. Every Decline goes back on its own by email, with the max price, to the agent who sent the deal or listed it. A texted deal waits for your tap. Follow-ups wait for your tap too.</p>
 <p class="aproof">Three bullets, named comps, one number.</p>
 </article>
+</div>
+</div>
+</section>
+
+<section class="sec bsec rule" id="outbound" aria-labelledby="outbound-h">
+<div class="wrap">
+<h2 class="h2" id="outbound-h">Outbound: finds the next lot</h2>
+<p class="blede">Instead of waiting for an email, the desk goes looking.</p>
+<div class="grid agents n3">
 <article class="card">
-<h3 class="h3">The Caller</h3>
-<p class="dim">Keeps every Austin licensee in one list, 18,636 names, and works it by email and AI phone calls so the next lot comes to you first. Texts once the carrier clears the number.</p>
-<p class="aproof">Cadence: every 30 to 45 days.</p>
+<div class="hd"><h3 class="h3">The Caller</h3><span class="pill">Held for you</span></div>
+<p class="dim">Keeps <span data-licensees>every Austin licensee</span> in one list so the next lot comes to you first. AI phone calls are held until the calling line is confirmed. Text a deal to (512) 866-1988.</p>
+<p class="aproof">No call goes out until a person says so.</p>
+</article>
+<article class="card">
+<div class="hd"><h3 class="h3">Market Radar</h3><span class="pill">In the desk for members</span></div>
+<p class="dim">Who is pulling permits in your ZIPs: a map and a list of new permits, the contractors behind them and a heat map by ZIP.</p>
+</article>
+<article class="card soon">
+<div class="hd"><h3 class="h3">Aerial teardown flags</h3><span class="pill">Coming</span></div>
+<p class="dim">Flags the buy-box lots whose aerial photo points to a teardown, so you look at them first.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="sec bsec rule" id="spine" aria-labelledby="spine-h">
+<div class="wrap">
+<h2 class="h2" id="spine-h">Permit and listing spine</h2>
+<p class="blede">Every project from the signed contract to the certificate of occupancy, with its permit clock beside it.</p>
+<div class="grid agents">
+<article class="card">
+<h3 class="h3">The Permit Desk</h3>
+<p class="dim">Tracks every project by its permit clock and shows the next action.</p>
+<div class="soonrow"><p class="cap">Coming, tab by tab</p><div class="pills"><span class="pill">Requirements</span><span class="pill">Plan check</span><span class="pill">City comments</span><span class="pill">Inspections and CO</span></div></div>
+</article>
+<article class="card soon">
+<div class="hd"><h3 class="h3">Presale massing</h3><span class="pill">Coming</span></div>
+<p class="dim">A massing study of each project before it sells, kept on the project page with the sheets it came from.</p>
 </article>
 </div>
 </div>
@@ -445,10 +490,18 @@ details.q p{margin-top:10px;opacity:.82}
 <div class="wrap">
 <h2 class="h2">How it works</h2>
 <ol class="steps">
-<li><span class="num">1</span><h3 class="h3">Send the deal</h3><p class="dim">Text it or email it. An address and an asking price is enough.</p></li>
-<li><span class="num">2</span><h3 class="h3">It runs the numbers</h3><p class="dim">It pulls comps within half a mile, runs 2 homes against 3 and runs the downturn case.</p></li>
-<li><span class="num">3</span><h3 class="h3">You get Review or Decline</h3><p class="dim">Clear your buy box and the deal is a Review. Miss it and it is a Decline, with the reply sent.</p></li>
+<li><span class="num">1</span><h3 class="h3">Research.</h3><p class="dim">It reads the deal that comes in by email, text or the form, then finds the lot, zoning, floodplain and tree canopy itself. An address and an asking price is enough.</p></li>
+<li><span class="num">2</span><h3 class="h3">Underwrite.</h3><p class="dim">It pulls comps within half a mile, runs 2 homes against 3 and runs the downturn case. Clear your buy box and the deal is a Review. Miss it and it is a Decline.</p></li>
+<li><span class="num">3</span><h3 class="h3">Hold.</h3><p class="dim">Anything you might buy waits on the desk for you. Follow-ups, offers and sends sit behind a button, and every fact shows where it came from.</p></li>
 </ol>
+</div>
+</section>
+
+<!-- PLACEHOLDER (2026-11-30): the hero button "See a sample underwrite" points here until a static, dated, redacted sample underwrite with its sources visible exists. Replace this section and the button's href with that file. -->
+<section class="sec rule" id="sample-underwrite">
+<div class="wrap">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2 class="h2">Sample underwrite</h2><span class="pill">Coming</span></div>
+<p class="sub" style="margin-top:16px">A dated, redacted sample underwrite with its sources shown will go here. Until then, send one deal and see what comes back.</p>
 </div>
 </section>
 
@@ -457,9 +510,9 @@ details.q p{margin-top:10px;opacity:.82}
 <h2 class="h2">Autonomous, not unsupervised.</h2>
 <div style="flex:1 1 440px;min-width:0">
 <ul class="rowlist">
-<li>Declines reply on their own.</li>
+<li>A Decline goes back on its own by email. A texted deal waits for your tap.</li>
 <li>Anything you might buy waits for you.</li>
-<li>Offers and sends sit behind a button on the desk.</li>
+<li>Follow-ups, offers and sends sit behind a button on the desk.</li>
 <li>Every fact shows where it came from.</li>
 </ul>
 <div class="ondesk" role="img" aria-label="Buttons on the desk: Hold, Note, Dossier, Decline">
@@ -479,8 +532,7 @@ details.q p{margin-top:10px;opacity:.82}
 </div>
 <div class="r">
 <p>Three sides.</p>
-<p>$50k to $100k per deal.</p>
-<p>We close in as few as 15 days.</p>
+<p>We can close fast when the numbers work.</p>
 <a class="btn btn-solid btn-md" href="realtors.html">For realtors</a>
 </div>
 </div>
@@ -491,9 +543,11 @@ details.q p{margin-top:10px;opacity:.82}
 <div class="wrap split" style="gap:32px 64px">
 <h2 class="h2">What's next</h2>
 <ul class="rowlist next">
-<li><span>What-if re-screen</span><span class="pill">Coming</span></li>
-<li><span>Austin permit pull</span><span class="pill">Coming</span></li>
-<li><span>More asset packs</span><span class="pill">Coming</span></li>
+<li><span>Market Radar: who is pulling permits in your ZIPs</span><span class="pill">In the desk for members</span></li>
+<li><span>Austin market dashboards: supply and velocity by ZIP</span><span class="pill">In the desk for members</span></li>
+<li><span>Aerial teardown flags on buy-box lots</span><span class="pill">Coming</span></li>
+<li><span>Permit desk: requirements, plan check, City comments, inspections and CO</span><span class="pill">Coming</span></li>
+<li><span>What-if re-screen: ask the same lot at another price, cost or unit count</span><span class="pill on">Live</span></li>
 </ul>
 </div>
 </section>
@@ -503,9 +557,9 @@ details.q p{margin-top:10px;opacity:.82}
 <h2 class="h2">Questions</h2>
 <div class="faq">
 <details class="q" open><summary><h3>Where do the comps come from?</h3></summary><p>Closed new-build sales within half a mile of the lot. When too few closed nearby, it widens to the ZIP and marks the result low confidence.</p></details>
-<details class="q" open><summary><h3>Does it ever send?</h3></summary><p>Yes, a Decline sends its reply on its own, in your voice, with the max you would pay. A Review waits for you, and offers sit behind a button on the desk.</p></details>
+<details class="q" open><summary><h3>Does it ever send?</h3></summary><p>Yes, one thing. A Decline goes back on its own by email, in your voice, with the max price, to the agent who sent the deal or listed it. A texted deal waits for a tap, a Review is released by a person, and offers and follow-ups sit behind a button on the desk. Text a deal to (512) 866-1988.</p></details>
 <details class="q" open><summary><h3>What do you buy?</h3></summary><p>Whatever clears the buy box you teach it. That means minimum profit per lot, margin on cost, return on equity, cash-on-cash, lot size and ZIPs.</p></details>
-<details class="q" open><summary><h3>Who is behind it?</h3></summary><p>I was a realtor and I hated the silence, so I built the thing that answers. Replies go out under my name, signed Prashant.</p></details>
+<details class="q" open><summary><h3>Who is behind it?</h3></summary><p>I was a realtor and I hated the silence, so I built the thing that answers. Replies go out under my name, signed Prashant, once I release them.</p></details>
 <details class="q" open><summary><h3>What does it cost?</h3></summary><p>Send one deal first. It costs nothing to see what comes back. Team pricing is coming.</p></details>
 <details class="q" open><summary><h3>Can it work for my market?</h3></summary><p>Austin is what runs today. Other markets and asset types are coming as new buy boxes on the same engine.</p></details>
 </div>
@@ -531,6 +585,7 @@ details.q p{margin-top:10px;opacity:.82}
 <a href="sms:+15128661988">Text (512) 866-1988</a>
 <a href="mailto:offers@getacquiro.app">offers@getacquiro.app</a>
 </nav>
+<p class="legal" style="flex-basis:100%;margin:0;font-size:14px;opacity:.72">&copy; 2026 Avivo Homes LLC dba Acquiro &middot; Austin, Texas</p>
 </div>
 </footer>
 
@@ -561,6 +616,49 @@ details.q p{margin-top:10px;opacity:.82}
   if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches) {
     [].forEach.call(document.querySelectorAll('details.q'), function (d) { d.open = false; });
   }
+}());
+</script>
+<script>
+/* The numbers on this page are never typed: the licensee count and the deals read this week come from the desk's public stats endpoint. While it loads, or if it fails, or when
+   a number is missing, zero or not a whole number, the page keeps its words ("every Austin licensee", "Deals read this week.") with no number. */
+(function () {
+  'use strict';
+  var STATS = 'https://app.getacquiro.app/api/public/stats';
+  var all = function (sel) { return [].slice.call(document.querySelectorAll(sel)); };
+  var licensees = all('[data-licensees]');
+  var dealsN = all('[data-deals-n]');
+  var dealsLabel = all('[data-deals-label]');
+  var dealsLine = all('[data-deals-line]');
+  if (!(licensees.length || dealsN.length || dealsLabel.length || dealsLine.length) || !window.fetch) { return; }
+  var whole = function (n) { return typeof n === 'number' && isFinite(n) && n >= 1 && Math.floor(n) === n ? n : null; };
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = ctl ? window.setTimeout(function () { ctl.abort(); }, 4000) : 0;
+  fetch(STATS, { method: 'GET', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { Accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d) { return; }
+      var asOf = typeof d.as_of === 'string' ? d.as_of : null;
+      var lic = whole(d.licensees);
+      if (lic !== null) {
+        licensees.forEach(function (el) {
+          el.textContent = lic.toLocaleString('en-US') + ' Austin licensees';
+          if (asOf) { el.setAttribute('data-as-of', asOf); }
+        });
+      }
+      var deals = whole(d.deals_read_7d);
+      if (deals !== null) {
+        var shown = deals.toLocaleString('en-US');
+        var tail = (deals === 1 ? 'deal' : 'deals') + ' read this week.';
+        dealsN.forEach(function (el) { el.textContent = shown; el.hidden = false; });
+        dealsLabel.forEach(function (el) { el.textContent = tail; });
+        dealsLine.forEach(function (el) {
+          el.textContent = shown + ' ' + tail;
+          if (asOf) { el.setAttribute('data-as-of', asOf); }
+        });
+      }
+    })
+    .catch(function () {})
+    .then(function () { if (timer) { window.clearTimeout(timer); } });
 }());
 </script>
 </body>
